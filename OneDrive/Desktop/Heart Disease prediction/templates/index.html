@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Heart Disease Diagnosis Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-heartbeat header-icon"></i>
+                <h1>AI Heart Disease Diagnosis Tool</h1>
+                <p class="header-subtitle">Advanced Machine Learning for Early Detection</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Patient Information</h2>
+                    <p>Please provide the following medical information for analysis</p>
+                </div>
+
+                <form id="heartDiseaseForm" class="medical-form">
+                    <div class="form-grid">
+                        <!-- Basic Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-user"></i> Basic Information</h3>
+                            
+                            <div class="form-group">
+                                <label for="age">Age (years)</label>
+                                <input type="number" id="age" name="age" min="29" max="80" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sex">Sex</label>
+                                <select id="sex" name="sex" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="0">Female</option>
+                                    <option value="1">Male</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Chest Pain Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-heart"></i> Chest Pain Information</h3>
+                            
+                            <div class="form-group">
+                                <label for="cp">Chest Pain Type</label>
+                                <select id="cp" name="cp" required>
+                                    <option value="">Select Type</option>
+                                    <option value="0">Typical Angina</option>
+                                    <option value="1">Atypical Angina</option>
+                                    <option value="2">Non-anginal Pain</option>
+                                    <option value="3">Asymptomatic</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="trestbps">Resting Blood Pressure (mm Hg)</label>
+                                <input type="number" id="trestbps" name="trestbps" min="94" max="200" required>
+                            </div>
+                        </div>
+
+                        <!-- Blood and Heart Rate -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-tint"></i> Blood & Heart Rate</h3>
+                            
+                            <div class="form-group">
+                                <label for="chol">Serum Cholesterol (mg/dl)</label>
+                                <input type="number" id="chol" name="chol" min="126" max="564" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fbs">Fasting Blood Sugar > 120 mg/dl</label>
+                                <select id="fbs" name="fbs" required>
+                                    <option value="">Select</option>
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="thalach">Maximum Heart Rate Achieved</label>
+                                <input type="number" id="thalach" name="thalach" min="71" max="202" required>
+                            </div>
+                        </div>
+
+                        <!-- ECG and Exercise -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-chart-line"></i> ECG & Exercise</h3>
+                            
+                            <div class="form-group">
+                                <label for="restecg">Resting ECG Results</label>
+                                <select id="restecg" name="restecg" required>
+                                    <option value="">Select Result</option>
+                                    <option value="0">Normal</option>
+                                    <option value="1">ST-T Wave Abnormality</option>
+                                    <option value="2">Left Ventricular Hypertrophy</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exang">Exercise Induced Angina</label>
+                                <select id="exang" name="exang" required>
+                                    <option value="">Select</option>
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="oldpeak">ST Depression (mm)</label>
+                                <input type="number" id="oldpeak" name="oldpeak" min="0" max="6.2" step="0.1" required>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Parameters -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-cogs"></i> Advanced Parameters</h3>
+                            
+                            <div class="form-group">
+                                <label for="slope">Slope of Peak Exercise ST Segment</label>
+                                <select id="slope" name="slope" required>
+                                    <option value="">Select Slope</option>
+                                    <option value="0">Upsloping</option>
+                                    <option value="1">Flat</option>
+                                    <option value="2">Downsloping</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ca">Number of Major Vessels (0-3)</label>
+                                <select id="ca" name="ca" required>
+                                    <option value="">Select Number</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="thal">Thalassemia</label>
+                                <select id="thal" name="thal" required>
+                                    <option value="">Select Type</option>
+                                    <option value="0">Normal</option>
+                                    <option value="1">Fixed Defect</option>
+                                    <option value="2">Reversible Defect</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-brain"></i>
+                            Analyze Heart Disease Risk
+                        </button>
+                        <button type="button" id="clearForm" class="btn btn-secondary">
+                            <i class="fas fa-eraser"></i>
+                            Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="results-container" style="display: none;">
+                <div class="results-header">
+                    <h2><i class="fas fa-chart-pie"></i> Analysis Results</h2>
+                </div>
+                <div class="results-content">
+                    <div class="prediction-card">
+                        <div class="prediction-header">
+                            <h3>Heart Disease Prediction</h3>
+                        </div>
+                        <div class="prediction-body">
+                            <div class="prediction-result" id="predictionResult">
+                                <!-- Prediction will be inserted here -->
+                            </div>
+                            <div class="probability-bars">
+                                <div class="probability-item">
+                                    <span class="probability-label">No Disease</span>
+                                    <div class="probability-bar">
+                                        <div class="probability-fill" id="noDiseaseBar"></div>
+                                        <span class="probability-text" id="noDiseaseText">0%</span>
+                                    </div>
+                                </div>
+                                <div class="probability-item">
+                                    <span class="probability-label">Heart Disease</span>
+                                    <div class="probability-bar">
+                                        <div class="probability-fill" id="diseaseBar"></div>
+                                        <span class="probability-text" id="diseaseText">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="risk-level" id="riskLevel">
+                        <!-- Risk level will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p><i class="fas fa-exclamation-triangle"></i> <strong>Disclaimer:</strong> This tool is for educational and research purposes only. It should not replace professional medical advice, diagnosis, or treatment.</p>
+                <p>&copy; 2024 AI Heart Disease Diagnosis Tool. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-heartbeat"></i>
+            <p>Analyzing your data...</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('heartDiseaseForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Show loading overlay
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    displayResults(result);
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                // Hide loading overlay
+                document.getElementById('loadingOverlay').style.display = 'none';
+            }
+        });
+
+        function displayResults(result) {
+            const resultsDiv = document.getElementById('results');
+            const predictionDiv = document.getElementById('predictionResult');
+            const riskLevelDiv = document.getElementById('riskLevel');
+            
+            // Update prediction
+            if (result.prediction === 1) {
+                predictionDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> <span class="prediction-text danger">Heart Disease Detected</span>';
+            } else {
+                predictionDiv.innerHTML = '<i class="fas fa-check-circle"></i> <span class="prediction-text success">No Heart Disease</span>';
+            }
+            
+            // Update probability bars
+            const noDiseaseProb = Math.round(result.probability.no_disease * 100);
+            const diseaseProb = Math.round(result.probability.disease * 100);
+            
+            document.getElementById('noDiseaseText').textContent = noDiseaseProb + '%';
+            document.getElementById('diseaseText').textContent = diseaseProb + '%';
+            
+            document.getElementById('noDiseaseBar').style.width = noDiseaseProb + '%';
+            document.getElementById('diseaseBar').style.width = diseaseProb + '%';
+            
+            // Update risk level
+            let riskClass = '';
+            let riskIcon = '';
+            switch(result.risk_level) {
+                case 'High':
+                    riskClass = 'high-risk';
+                    riskIcon = 'fas fa-exclamation-triangle';
+                    break;
+                case 'Medium':
+                    riskClass = 'medium-risk';
+                    riskIcon = 'fas fa-exclamation-circle';
+                    break;
+                case 'Low':
+                    riskClass = 'low-risk';
+                    riskIcon = 'fas fa-check-circle';
+                    break;
+            }
+            
+            riskLevelDiv.innerHTML = `
+                <div class="risk-level-card ${riskClass}">
+                    <i class="${riskIcon}"></i>
+                    <span>Risk Level: ${result.risk_level}</span>
+                </div>
+            `;
+            
+            // Show results
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Clear form functionality
+        document.getElementById('clearForm').addEventListener('click', function() {
+            document.getElementById('heartDiseaseForm').reset();
+            document.getElementById('results').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
